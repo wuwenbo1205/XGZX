@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>江西省新干中学 · 校园漫游</title>
+<style>/*THEME*/</style>
+<body>
+<canvas id="scene" tabindex="0" aria-label="新干中学实时三维校园，拖动环视，使用 WASD 键移动"></canvas>
+<div id="loader"><strong>江西省新干中学</strong><span>正在装入校园模型</span><i></i></div>
+<div id="hud">
+ <div id="mast"><span class="logo"></span><div><strong>江西省新干中学</strong><small>城南校区  /  校园漫游</small></div></div>
+ <div id="views" class="glass"><button id="walk" class="choice active" data-icon="walk">学生视角</button><button id="aerial" class="choice" data-icon="orbit">鸟瞰</button></div>
+ <div id="utilities" class="glass"><button id="day" title="切换光照" aria-label="切换光照" data-icon="sun"></button><button id="photos" title="原版图集与实景来源" aria-label="图集与实景来源" data-icon="gallery"></button><button title="操作说明" id="help" aria-label="操作说明" data-icon="help"></button><button id="expand" title="全屏" aria-label="全屏" data-icon="expand"></button></div>
+ <div id="flight"></div>
+ <div id="guide" class="glass" hidden><span id="needle"><svg viewBox="0 0 24 24"><path d="M3 21L12 2L21 21L12 17Z"/></svg></span><b id="destination"></b><span id="meters"></span><button id="follow" title="跟随路线行走（G）">自动走</button><button id="cancel" data-icon="close" title="结束引导" aria-label="结束步行引导"></button></div>
+ <button id="sit" class="glass" hidden><kbd>E</kbd><span>坐到课桌前</span></button>
+ <div id="loc">
+  <button id="mini" aria-label="打开地图"><div id="miniTrack"><img id="miniImage" alt=""><svg id="miniLine" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline/></svg></div><div id="arrow"></div><b>北</b></button>
+  <div id="locText"><small id="eyebrow">当前位置</small><strong id="place">南校门</strong><button id="openMap" data-icon="map">校园地图 <kbd>M</kbd></button></div>
+ </div>
+ <div id="hints" class="glass"></div>
+ <div id="aim"></div><div id="notice" role="status"></div>
+ <div class="glass" id="travel"><button data-icon="pin" id="goto">前往地点</button><button data-icon="right" id="forward" title="下一个地点" aria-label="下一个地点"></button></div>
+ <button id="lock" class="glass" data-icon="target" title="鼠标跟随视线，Esc 退出" aria-label="鼠标跟随视线"></button>
+ <div id="stick"><i></i></div><button id="dash" data-icon="fast" aria-label="切换快走"></button>
+ <div id="zoom" class="glass"><button id="closer" aria-label="拉近">＋</button><button id="farther" aria-label="拉远">−</button></div>
+</div>
+<dialog id="panel"><div class="paper">
+ <header><div><small id="overline"></small><h1 id="title"></h1></div><button class="exit" data-icon="close" aria-label="关闭"></button></header>
+ <div id="ways"><button id="direct" data-icon="pin" class="selected" aria-pressed="true">直接到达</button><button id="guideMe" data-icon="walk" aria-pressed="false">步行引导</button></div>
+ <section id="places"><div id="stops"></div><div id="plan"><img id="mapImage" alt="新干中学总平图"><svg id="trace" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline/></svg><div id="dots"></div><span id="here"></span></div></section>
+ <section id="tips"></section>
+</div></dialog>
+<dialog id="gallery"><button class="exit" data-icon="close" aria-label="关闭图集">返回漫游</button><iframe title="图集及影像资料" id="album"></iframe></dialog>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>/*BUNDLE*/</script></body></html>
